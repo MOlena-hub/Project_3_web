@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реєстр Аварій</title>
+    <link rel="icon" href="data:,">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="centered-wrapper">
+        <header class="main-header">
+            <h1>🚨 Реєстр аварій</h1>
+        </header>
+
+        <div class="main-grid">
+            <aside class="registration-section">
+                <div class="card">
+                    <h2>Реєстрація нової аварії</h2>
+                    <form id="accidentForm">
+                        <div class="form-row">
+                            <div class="field">
+                                <label>Дата</label>
+                                <input type="date" id="date" required>
+                            </div>
+                            <div class="field">
+                                <label>Час</label>
+                                <input type="time" id="time" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label>Тип аварії</label>
+                            <select id="type" required>
+                                <option value="" disabled selected>Оберіть тип</option>
+                                <option value="Техногенна">Техногенна</option>
+                                <option value="Природна">Природна</option>
+                                <option value="Побутова">Побутова</option>
+                                <option value="ДТП">ДТП</option>
+                                <option value="Інше">Інше</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Адреса</label>
+                            <input type="text" id="address" placeholder="Введіть адресу" required>
+                        </div>
+
+                        <div class="field">
+                            <label>Опис</label>
+                            <textarea id="description" rows="3" placeholder="Деталі події..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label>Постраждалі</label>
+                                <input type="number" id="victims" min="0" value="0">
+                            </div>
+                            <div class="field">
+                                <label>Фото фіксація</label>
+                                <input type="file" id="photo" accept="image/*" hidden>
+                                <label for="photo" class="file-label">📸 Обрати фото</label>
+                                <span id="fileName" class="file-name-text">Файл не обрано</span>
+                            </div>
+                        </div>
+
+                        <div class="actions">
+                            <button type="submit" class="btn-primary">Зареєструвати</button>
+                            <button type="reset" class="btn-secondary">Очистити форму</button>
+                        </div>
+                    </form>
+                </div>
+            </aside>
+
+            <main class="journal-section">
+                <div class="card journal-card">
+                    <div class="content-header">
+                        <h2>Журнал подій</h2>
+                        <button id="clearRegistry" class="btn-danger">🗑 Очистити реєстр</button>
+                    </div>
+                    <div id="accidentList" class="list-wrapper"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+:root {
+    --primary: #4f46e5;
+    --danger: #ef4444;
+    --bg-color: #f1f5f9; 
+    --warning-card: #fff1f2;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.centered-wrapper {
+    width: 100%;
+    max-width: 1100px; 
+}
+
+.main-header { text-align: center; margin-bottom: 30px; }
+.main-header h1 { font-weight: 800; color: #1e293b; }
+
+/* Налаштування сітки */
+.main-grid {
+    display: grid;
+    grid-template-columns: 380px 550px;
+    gap: 25px;
+    justify-content: center; 
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    height: fit-content;
+}
+
+/* Журнал подій */
+.journal-card {
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Картка в журналі */
+.accident-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 15px;
+    border-bottom: 1px solid #f1f5f9;
+    gap: 15px;
+}
+
+.accident-item.has-victims {
+    background-color: var(--warning-card);
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.accident-info { flex: 1; }
+
+/* Фото */
+.accident-photo img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Решта стилів елементів управління */
+.field { margin-bottom: 12px; }
+label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: #64748b; }
+input, select, textarea { width: 100%; padding: 10px; border: 1.5px solid #e2e8f0; border-radius: 10px; box-sizing: border-box; font-family: inherit; }
+.file-label { display: block; background: #f8fafc; border: 1.5px dashed #cbd5e1; padding: 10px; border-radius: 10px; text-align: center; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+.btn-primary { background: var(--primary); color: white; width: 100%; padding: 12px; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+.btn-secondary { background: none; color: #94a3b8; border: none; width: 100%; padding: 8px; cursor: pointer; font-size: 0.8rem; text-decoration: underline; }
+.btn-danger { background: #fee2e2; color: var(--danger); border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
